@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wanna Dance With Me? 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #fff0f5;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    padding: 25px;
+}
+
+h1 {
+    color: #e75480;
+    font-size: clamp(28px, 6vw, 43px);
+    margin-bottom: 40px;
+}
+
+.subtitle {
+    color: #d889a5;
+    margin-top: -25px;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    min-height: 100px;
+}
+
+button {
+    border: none;
+    border-radius: 15px;
+    padding: 15px 35px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+#yes {
+    background: #ff69a6;
+    color: white;
+    z-index: 5;
+    box-shadow: 0 5px 15px #ffb6cf;
+}
+
+#no {
+    background: white;
+    color: #e75480;
+    border: 2px solid #ffc1d6;
+}
+
+#result {
+    display: none;
+    animation: appear 0.8s ease;
+}
+
+#result h1 {
+    margin-bottom: 15px;
+}
+
+#result p {
+    color: #e75480;
+    font-size: 19px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+#result img {
+    width: min(300px, 85vw);
+    border-radius: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+    <h1>Wanna dance with me? 💃</h1>
+
+    <p class="subtitle">
+        Pretty please? 🥺
+    </p>
+
+    <div class="buttons">
+
+        <button id="yes" onclick="sayYes()">
+            YES 💗
+        </button>
+
+        <button id="no" onclick="sayNo()">
+            NO 🙄
+        </button>
+
+    </div>
+</div>
+
+
+<div class="container" id="result">
+
+    <h1>I KNEW IT!! 💗</h1>
+
+    <p>
+        Thank youuu!! 🥹💕<br>
+        You just made my day!
+    </p>
+
+    <img
+    src="https://media.giphy.com/media/3oEjHZM8cCfQ6eORgY/giphy.gif"
+    alt="Dancing cat GIF">
+
+    <p style="margin-top:20px;">
+        Let's dance!! 🪩
+    </p>
+
+</div>
+
+
+<script>
+
+let noClicks = 0;
+let yesSize = 1;
+
+const yesButton = document.getElementById("yes");
+const noButton = document.getElementById("no");
+
+function sayNo() {
+
+    noClicks++;
+
+    // YES grows every time NO is clicked
+    yesSize += 0.45;
+
+    yesButton.style.transform =
+        `scale(${yesSize})`;
+
+    // NO runs away
+    if (noClicks < 3) {
+
+        noButton.style.position = "fixed";
+
+        const maxX = window.innerWidth - noButton.offsetWidth - 20;
+        const maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+        const randomX = Math.max(10, Math.random() * maxX);
+        const randomY = Math.max(10, Math.random() * maxY);
+
+        noButton.style.left = randomX + "px";
+        noButton.style.top = randomY + "px";
+
+    } else {
+
+        noButton.style.display = "none";
+
+    }
+}
+
+
+// NO also escapes when hovered after the first click
+noButton.addEventListener("mouseenter", function() {
+
+    if (noClicks > 0 && noClicks < 3) {
+
+        const maxX = window.innerWidth - noButton.offsetWidth - 20;
+        const maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+        noButton.style.left =
+            Math.max(10, Math.random() * maxX) + "px";
+
+        noButton.style.top =
+            Math.max(10, Math.random() * maxY) + "px";
+    }
+
+});
+
+
+function sayYes() {
+
+    document.getElementById("main").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    // Floating hearts
+    setInterval(createHeart, 250);
+
+}
+
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = ["💗", "💕", "💖", "♡", "💘"]
+        [Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+
+}
+
+</script>
+
+</body>
+</html>
