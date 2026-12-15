@@ -1,264 +1,436 @@
 
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Wanna Dance With Me? 💗</title>
+<meta name="theme-color" content="#40172f">
+<title>Надтай бүжиглэх үү? ♡</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+
+:root {
+  --cream: #fff4f5;
+  --pink: #ffc1d5;
+  --deep: #351329;
+  --wine: #682747;
 }
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: #fff0f5;
-    font-family: 'Arial', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 26px 16px;
+  overflow-x: hidden;
+  color: var(--cream);
+  font-family: "DM Sans", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, #9b4c70 0, transparent 28%),
+    radial-gradient(circle at 90% 85%, #7c3157 0, transparent 32%),
+    linear-gradient(145deg, #271024, #612541 55%, #321329);
 }
 
-.container {
-    text-align: center;
-    width: 100%;
-    padding: 25px;
+body::before {
+  content: "♡  ✿  ♡  ·  ✧  ♡  ✿  ♡";
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffd6e4;
+  opacity: .10;
+  font-size: clamp(24px, 5vw, 58px);
+  letter-spacing: 22px;
+  line-height: 2.2;
+  transform: rotate(-18deg) scale(1.5);
+  pointer-events: none;
+}
+
+.card {
+  width: min(100%, 510px);
+  position: relative;
+  z-index: 1;
+  padding: 26px 25px 30px;
+  border: 1px solid rgba(255, 205, 224, .55);
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(117, 45, 79, .97), rgba(45, 17, 42, .98));
+  box-shadow: 0 24px 70px rgba(10, 3, 12, .45), inset 0 0 35px rgba(255,255,255,.035);
+  text-align: center;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  color: #f4bfd2;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 19px;
+}
+
+.photo-frame {
+  width: min(260px, 78%);
+  height: 240px;
+  margin: 0 auto 27px;
+  padding: 10px 10px 25px;
+  background: #fffaf7;
+  border-radius: 3px;
+  box-shadow: 0 9px 24px rgba(0,0,0,.28);
+  transform: rotate(-3deg);
+}
+
+.cute-picture {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #f9d7c7, #d99aae 70%, #a85b7b);
+  position: relative;
+}
+
+.cute-picture::before,
+.cute-picture::after {
+  content: "✦";
+  position: absolute;
+  color: #fff4e9;
+  font-size: 25px;
+  opacity: .8;
+}
+
+.cute-picture::before { top: 18px; left: 20px; }
+.cute-picture::after { right: 22px; bottom: 18px; }
+
+.hamster {
+  font-size: 118px;
+  filter: drop-shadow(0 8px 5px rgba(76,30,38,.22));
+  animation: bob 2.1s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,100% { transform: translateY(3px) rotate(-4deg); }
+  50% { transform: translateY(-7px) rotate(4deg); }
 }
 
 h1 {
-    color: #e75480;
-    font-size: clamp(28px, 6vw, 43px);
-    margin-bottom: 40px;
+  margin: 0 0 13px;
+  color: #fff2f6;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 7vw, 43px);
+  font-style: italic;
+  line-height: 1.15;
 }
 
 .subtitle {
-    color: #d889a5;
-    margin-top: -25px;
-    margin-bottom: 35px;
-    font-size: 16px;
+  max-width: 390px;
+  margin: 0 auto;
+  color: #f4c9d9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.8;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    min-height: 100px;
+.question {
+  margin: 25px 0 7px;
+  color: #ffd0df;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+}
+
+.button-area {
+  min-height: 104px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  margin-top: 12px;
 }
 
 button {
-    border: none;
-    border-radius: 15px;
-    padding: 15px 35px;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.35s ease;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 29px;
+  font: 700 15px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: transform .22s ease, font-size .22s ease, padding .22s ease, box-shadow .22s ease;
+  touch-action: manipulation;
 }
 
 #yes {
-    background: #ff69a6;
-    color: white;
-    z-index: 5;
-    box-shadow: 0 5px 15px #ffb6cf;
+  position: relative;
+  z-index: 2;
+  color: #55213d;
+  background: linear-gradient(135deg, #ffe1eb, #ffabc9);
+  box-shadow: 0 5px 18px rgba(255, 163, 198, .28);
+}
+
+#yes:hover {
+  box-shadow: 0 7px 25px rgba(255, 163, 198, .48);
 }
 
 #no {
-    background: white;
-    color: #e75480;
-    border: 2px solid #ffc1d6;
+  position: relative;
+  z-index: 3;
+  color: #612747;
+  background: #fff5f7;
 }
 
-#result {
-    display: none;
-    animation: appear 0.8s ease;
+.note {
+  margin: 2px 0 0;
+  color: #dca9bd;
+  font-size: 12px;
 }
 
-#result h1 {
-    margin-bottom: 15px;
+#success {
+  display: none;
+  animation: fadeUp .75s ease both;
 }
 
-#result p {
-    color: #e75480;
-    font-size: 19px;
-    margin-bottom: 25px;
-    line-height: 1.6;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-#result img {
-    width: min(300px, 85vw);
-    border-radius: 20px;
+.success-gif {
+  width: min(100%, 330px);
+  height: 260px;
+  display: block;
+  margin: 20px auto 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #f8d8e4;
 }
 
-.heart {
-    position: fixed;
-    bottom: -30px;
-    pointer-events: none;
-    animation: floatUp 4s linear forwards;
-    z-index: 10;
+.dance-fallback {
+  display: none;
+  height: 260px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 70px;
+  background: linear-gradient(135deg, #f6c5d8, #a9567c);
+  border-radius: 12px;
+  margin: 20px auto 16px;
+}
+
+.dance-fallback span {
+  display: inline-block;
+  animation: dance .65s ease-in-out infinite alternate;
+}
+
+.dance-fallback span:nth-child(2) { animation-delay: .2s; }
+.dance-fallback span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes dance {
+  from { transform: translateY(9px) rotate(-12deg); }
+  to { transform: translateY(-12px) rotate(12deg); }
+}
+
+.thanks {
+  margin: 10px 0 0;
+  color: #ffd0df;
+  font: italic 700 clamp(25px, 6vw, 34px) "Playfair Display", Georgia, serif;
+  line-height: 1.45;
+}
+
+.little {
+  margin: 10px 0 0;
+  color: #f2c5d6;
+  font-size: 14px;
+}
+
+.floating-heart {
+  position: fixed;
+  z-index: 5;
+  bottom: -35px;
+  pointer-events: none;
+  animation: floatUp 5.8s linear forwards;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.15));
 }
 
 @keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  12% { opacity: .9; }
+  100% { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: scale(0.6);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+@media (max-width: 390px) {
+  .card { padding: 22px 17px 25px; }
+  .photo-frame { height: 215px; }
+  .subtitle { font-size: 15px; }
+  .button-area { gap: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" id="main">
+<main class="card">
 
-    <h1>Wanna dance with me? 💃</h1>
+  <div id="invitation">
+
+    <div class="topline">
+      <span>Нэгэн асуулт</span>
+      <span>♡ чамд</span>
+    </div>
+
+    <div class="photo-frame">
+      <div class="cute-picture">
+        <div class="hamster">🐹</div>
+      </div>
+    </div>
+
+    <h1>Надтай бүжиглэх үү?</h1>
 
     <p class="subtitle">
-        Pretty please? 🥺
+      Чамаас нэг зүйл асуумаар байна…<br>
+      Хэрвээ чи зөвшөөрвөл би үнэхээр их баярлана. ♡
     </p>
 
-    <div class="buttons">
+    <p class="question">За, юу гэж хариулах вэ? ♡</p>
 
-        <button id="yes" onclick="sayYes()">
-            YES 💗
-        </button>
-
-        <button id="no" onclick="sayNo()">
-            NO 🙄
-        </button>
-
+    <div class="button-area">
+      <button id="yes" type="button">ТИЙМ ♡</button>
+      <button id="no" type="button">ҮГҮЙ</button>
     </div>
-</div>
 
+    <p class="note">Сайн бодож байгаад сонгоорой… ♡</p>
 
-<div class="container" id="result">
+  </div>
 
-    <h1>I KNEW IT!! 💗</h1>
+  <section id="success" aria-live="polite">
 
-    <p>
-        Thank youuu!! 🥹💕<br>
-        You just made my day!
+    <div class="topline">
+      <span>Чи зөвшөөрлөө!</span>
+      <span>♡ ураа</span>
+    </div>
+
+    <p class="thanks">
+      Чамайг тийм гэж хэлнэ гэдгийг мэдэж байсан юм аа!<br>
+      Баярлалаа! ♡
     </p>
 
-    <img
-    src="https://media.giphy.com/media/3oEjHZM8cCfQ6eORgY/giphy.gif"
-    alt="Dancing cat GIF">
+    <iframe
+      class="success-gif"
+      id="danceGif"
+      src="https://tenor.com/embed/13398925"
+      title="Хөөрхөн бүжиглэж буй GIF"
+      loading="lazy"
+      allow="autoplay; encrypted-media"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
 
-    <p style="margin-top:20px;">
-        Let's dance!! 🪩
+    <div class="dance-fallback" id="danceFallback">
+      <span>🐻</span>
+      <span>💗</span>
+      <span>🐰</span>
+    </div>
+
+    <p class="little">
+      Чи миний өдрийг үнэхээр гоё болголоо. Хамт бүжиглэцгээе! ✨
     </p>
 
-</div>
+  </section>
 
+</main>
 
 <script>
+(() => {
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const invitation = document.getElementById("invitation");
+  const success = document.getElementById("success");
+  const danceGif = document.getElementById("danceGif");
+  const danceFallback = document.getElementById("danceFallback");
 
-let noClicks = 0;
-let yesSize = 1;
+  let noCount = 0;
+  let yesScale = 1;
 
-const yesButton = document.getElementById("yes");
-const noButton = document.getElementById("no");
+  no.addEventListener("click", () => {
+    noCount++;
 
-function sayNo() {
+    yesScale = Math.min(1 + noCount * 0.22, 3.2);
 
-    noClicks++;
+    yes.style.transform = `scale(${yesScale})`;
 
-    // YES grows every time NO is clicked
-    yesSize += 0.45;
+    yes.style.padding =
+      `${13 + noCount * 2}px ${29 + noCount * 4}px`;
 
-    yesButton.style.transform =
-        `scale(${yesSize})`;
-
-    // NO runs away
-    if (noClicks < 3) {
-
-        noButton.style.position = "fixed";
-
-        const maxX = window.innerWidth - noButton.offsetWidth - 20;
-        const maxY = window.innerHeight - noButton.offsetHeight - 20;
-
-        const randomX = Math.max(10, Math.random() * maxX);
-        const randomY = Math.max(10, Math.random() * maxY);
-
-        noButton.style.left = randomX + "px";
-        noButton.style.top = randomY + "px";
-
-    } else {
-
-        noButton.style.display = "none";
-
-    }
-}
-
-
-// NO also escapes when hovered after the first click
-noButton.addEventListener("mouseenter", function() {
-
-    if (noClicks > 0 && noClicks < 3) {
-
-        const maxX = window.innerWidth - noButton.offsetWidth - 20;
-        const maxY = window.innerHeight - noButton.offsetHeight - 20;
-
-        noButton.style.left =
-            Math.max(10, Math.random() * maxX) + "px";
-
-        noButton.style.top =
-            Math.max(10, Math.random() * maxY) + "px";
+    if (noCount >= 5) {
+      no.textContent = "За за, бууж өглөө 😭";
+      no.style.transform = "scale(.82)";
     }
 
-});
+    if (noCount >= 7) {
+      no.style.display = "none";
+    }
+  });
 
+  yes.addEventListener("click", () => {
+    invitation.style.display = "none";
+    success.style.display = "block";
 
-function sayYes() {
+    burstHearts();
 
-    document.getElementById("main").style.display = "none";
+    let loaded = false;
 
-    document.getElementById("result").style.display = "block";
-
-    // Floating hearts
-    setInterval(createHeart, 250);
-
-}
-
-
-function createHeart() {
-
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-    heart.innerHTML = ["💗", "💕", "💖", "♡", "💘"]
-        [Math.floor(Math.random() * 5)];
-
-    heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.fontSize =
-        (15 + Math.random() * 25) + "px";
-
-    document.body.appendChild(heart);
+    danceGif.addEventListener("load", () => {
+      loaded = true;
+    });
 
     setTimeout(() => {
-        heart.remove();
-    }, 4000);
+      if (!loaded) {
+        danceGif.style.display = "none";
+        danceFallback.style.display = "flex";
+      }
+    }, 4500);
+  });
 
-}
+  function burstHearts() {
+    const symbols = ["💗", "♡", "💕", "✨", "💖"];
 
+    for (let i = 0; i < 32; i++) {
+      setTimeout(() => {
+        const heart = document.createElement("span");
+
+        heart.className = "floating-heart";
+
+        heart.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+          (17 + Math.random() * 23) + "px";
+
+        heart.style.animationDuration =
+          (4 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        heart.addEventListener("animationend", () => {
+          heart.remove();
+        });
+
+      }, i * 95);
+    }
+  }
+})();
 </script>
 
 </body>
